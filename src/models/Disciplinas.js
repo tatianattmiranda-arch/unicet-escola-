@@ -1,4 +1,4 @@
-class disciplinas { 
+class Disciplinas { 
     constructor(id, nome, dataNascimento, telefone){
         this.id = id; 
         this.nome = nome;
@@ -9,6 +9,6 @@ class disciplinas {
     }
 
 }
-module.exports = disciplinas;
+module.exports = Disciplinas;
 
 
