@@ -1,8 +1,10 @@
 const db = require('../database/db');
 
 class CursoController {
-  // Listar Todos
+  
   static listarTodos(req, res) {
+    // #swagger.tags = ['Curso']
+  // #swagger.summary = 'Lista todos os cursos cadastrados'
     db.all("SELECT * FROM cursos", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
@@ -11,6 +13,8 @@ class CursoController {
 
   // Listar por ID
   static listarPorId(req, res) {
+    // #swagger.tags = ['Curso']
+  // #swagger.summary = 'Lista todos os cursos por id'
     const { id } = req.params;
     db.get("SELECT * FROM cursos WHERE id = ?", [id], (err, row) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -21,6 +25,8 @@ class CursoController {
 
   // Salvar Curso
   static salvar(req, res) {
+    // #swagger.tags = ['Curso']
+  // #swagger.summary = 'Salvar todos os cursos'
     const { nome, cargaHoraria, turno } = req.body;
     if (!nome || !cargaHoraria || !turno) {
       return res.status(400).json({ erro: "Nome e carga horaria e turno são obrigatórios." });
@@ -42,6 +48,8 @@ class CursoController {
 
   // Editar Cursos
   static editar(req, res) {
+    // #swagger.tags = ['Curso']
+  // #swagger.summary = 'Editar todos os cursos'
     const { id } = req.params;
     const { nome, cargaHoraria, turno } = req.body;
 
@@ -55,6 +63,8 @@ class CursoController {
 
   // Deletar Curso
   static deletar(req, res) {
+    // #swagger.tags = ['Curso']
+  // #swagger.summary = 'Deletar todos os cursos'
     const { id } = req.params;
     db.run("DELETE FROM cursos WHERE id = ?", [id], function(err) {
       if (err) return res.status(500).json({ erro: err.message });
