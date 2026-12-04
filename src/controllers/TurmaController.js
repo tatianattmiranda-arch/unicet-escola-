@@ -2,10 +2,11 @@ const db = require('../database/db');
 
 class TurmaController {
 
-    // Listar todas as turmas
+   
+    async listarTodos(req, res) {
+         // Listar todas as turmas
         // #swagger.tags = ['Turma']
   // #swagger.summary = 'Listar todas as Turmas'
-    async listarTodos(req, res) {
         // #swagger.tags = ['Turmas']
         try {
             const [turmas] = await db.query(`
@@ -32,10 +33,11 @@ class TurmaController {
         }
     }
 
-    // Listar turma por ID
+   
+    async listarPorId(req, res) {
+         // Listar turma por ID
     // #swagger.tags = ['Turma']
   // #swagger.summary = 'Listar Turma por ID'
-    async listarPorId(req, res) {
         // #swagger.tags = ['Turmas']
         try {
             const { id } = req.params;
@@ -71,10 +73,11 @@ class TurmaController {
         }
     }
 
-    // Salvar nova turma
+  
+    async salvar(req, res) {
+          // Salvar nova turma
     // #swagger.tags = ['Turma']
   // #swagger.summary = 'Salvar Turma'
-    async salvar(req, res) {
         // #swagger.tags = ['Turmas']
         try {
             const {
@@ -109,10 +112,11 @@ class TurmaController {
         }
     }
 
-    // Editar turma
+   
+    async editar(req, res) {
+         // Editar turma
     // #swagger.tags = ['Turma']
   // #swagger.summary = 'Editar Turmas'
-    async editar(req, res) {
         // #swagger.tags = ['Turmas']
         try {
             const { id } = req.params;
@@ -160,10 +164,11 @@ class TurmaController {
         }
     }
 
-    // Deletar turma
+  
+    async deletar(req, res) {
+          // Deletar turma
     // #swagger.tags = ['Turma']
   // #swagger.summary = 'Deletar Turma'
-    async deletar(req, res) {
         // #swagger.tags = ['Turmas']
         try {
             const { id } = req.params;

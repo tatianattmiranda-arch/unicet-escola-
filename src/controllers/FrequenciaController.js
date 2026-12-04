@@ -3,11 +3,11 @@ const db = require('../database/db');
 
 class FrequenciaController {
 
-    // Listar todas as frequências
+   
+    async listarTodos(req, res) {
+       // Listar todas as frequências
     // #swagger.tags = ['Frequencia']
   // #swagger.summary = 'Listar todos os Frequencias'
-    async listarTodos(req, res) {
-        // #swagger.tags = ['Frequência']
         try {
             const [frequencias] = await db.query(`
                 SELECT * FROM frequencias
@@ -22,11 +22,11 @@ class FrequenciaController {
         }
     }
 
-    // Salvar frequência
+   
+    async salvar(req, res) {
+        // Salvar frequência
       // #swagger.tags = ['Frequencia']
   // #swagger.summary = 'Listar todos os Frequencias'
-    async salvar(req, res) {
-        // #swagger.tags = ['Frequência']
         try {
             const { matricula_id, turma_id, dataAula, presente } = req.body;
 
@@ -55,11 +55,11 @@ class FrequenciaController {
         }
     }
 
-    // Editar frequência
+   
+    async editar(req, res) {
+        // Editar frequência
       // #swagger.tags = ['Frequencia']
   // #swagger.summary = 'Editar Frequencia'
-    async editar(req, res) {
-        // #swagger.tags = ['Frequência']
         try {
             const { id } = req.params;
             const { matricula_id, turma_id, dataAula, presente } = req.body;
@@ -88,11 +88,11 @@ class FrequenciaController {
         }
     }
 
-    // Deletar frequência
+   
+    async deletar(req, res) {
+       // Deletar frequência
       // #swagger.tags = ['Frequencia']
   // #swagger.summary = 'Editar Frequencia'
-    async deletar(req, res) {
-        // #swagger.tags = ['Frequência']
         try {
             const { id } = req.params;
 
@@ -118,11 +118,11 @@ class FrequenciaController {
         }
     }
 
-    // Listar histórico de frequência por matrícula
+   
+    async listarPorMatricula(req, res) {
+         // Listar histórico de frequência por matrícula
       // #swagger.tags = ['Frequencia']
      // #swagger.summary = 'Listar Frequencias ID'
-    async listarPorMatricula(req, res) {
-        // #swagger.tags = ['Frequência']
         try {
             const { matricula_id } = req.params;
 

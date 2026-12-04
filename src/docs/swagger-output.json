@@ -13,6 +13,10 @@
   "paths": {
     "/estudantes/": {
       "get": {
+        "tags": [
+          "Estudante"
+        ],
+        "summary": "Listar todos os Estudantes",
         "description": "",
         "responses": {
           "200": {
@@ -24,6 +28,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Estudante"
+        ],
+        "summary": "Salvar Estudante",
         "description": "",
         "parameters": [
           {
@@ -60,6 +68,10 @@
     },
     "/estudantes/{id}": {
       "get": {
+        "tags": [
+          "Estudante"
+        ],
+        "summary": "Listar Estudante por ID",
         "description": "",
         "parameters": [
           {
@@ -82,6 +94,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Estudante"
+        ],
+        "summary": "Editar Estudante",
         "description": "",
         "parameters": [
           {
@@ -122,6 +138,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Estudante"
+        ],
+        "summary": "Deletar Estudante",
         "description": "",
         "parameters": [
           {
@@ -146,6 +166,10 @@
     },
     "/cursos/": {
       "get": {
+        "tags": [
+          "Curso"
+        ],
+        "summary": "Lista todos os cursos cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -157,6 +181,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Curso"
+        ],
+        "summary": "Salvar todos os cursos",
         "description": "",
         "parameters": [
           {
@@ -193,6 +221,10 @@
     },
     "/cursos/{id}": {
       "get": {
+        "tags": [
+          "Curso"
+        ],
+        "summary": "Lista todos os cursos por id",
         "description": "",
         "parameters": [
           {
@@ -215,6 +247,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Curso"
+        ],
+        "summary": "Editar todos os cursos",
         "description": "",
         "parameters": [
           {
@@ -255,6 +291,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Curso"
+        ],
+        "summary": "Deletar todos os cursos",
         "description": "",
         "parameters": [
           {
@@ -279,6 +319,10 @@
     },
     "/disciplinas/": {
       "get": {
+        "tags": [
+          "Disciplina"
+        ],
+        "summary": "Listar todas as disciplinas",
         "description": "",
         "responses": {
           "200": {
@@ -290,6 +334,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Disciplina"
+        ],
+        "summary": "Salvar Disciplina",
         "description": "",
         "parameters": [
           {
@@ -329,6 +377,10 @@
     },
     "/disciplinas/curso/{curso_id}": {
       "get": {
+        "tags": [
+          "Disciplina"
+        ],
+        "summary": "Listar curso por ID",
         "description": "",
         "parameters": [
           {
@@ -350,6 +402,10 @@
     },
     "/disciplinas/{id}": {
       "get": {
+        "tags": [
+          "Disciplina"
+        ],
+        "summary": "Listar disciplina por ID",
         "description": "",
         "parameters": [
           {
@@ -372,6 +428,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Disciplina"
+        ],
+        "summary": "Editar disciplina",
         "description": "",
         "parameters": [
           {
@@ -418,6 +478,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Disciplina"
+        ],
+        "summary": "Deletar disciplina",
         "description": "",
         "parameters": [
           {
@@ -442,6 +506,10 @@
     },
     "/matriculas/": {
       "get": {
+        "tags": [
+          "Matricula"
+        ],
+        "summary": "Listar todos os Matriculas",
         "description": "",
         "responses": {
           "200": {
@@ -453,6 +521,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Matricula"
+        ],
+        "summary": "Salvar Matriculas",
         "description": "",
         "parameters": [
           {
@@ -495,6 +567,10 @@
     },
     "/matriculas/{id}": {
       "get": {
+        "tags": [
+          "Matricula"
+        ],
+        "summary": "Listar Matriculas por ID",
         "description": "",
         "parameters": [
           {
@@ -517,6 +593,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Matricula"
+        ],
+        "summary": "Deletar Matriculas",
         "description": "",
         "parameters": [
           {
@@ -541,6 +621,10 @@
     },
     "/matriculas/{id}/status": {
       "put": {
+        "tags": [
+          "Matricula"
+        ],
+        "summary": "Editar Matriculas",
         "description": "",
         "parameters": [
           {
@@ -580,6 +664,10 @@
     },
     "/professores/": {
       "get": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Listar todos os professores",
         "description": "",
         "responses": {
           "200": {
@@ -591,6 +679,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Salvar professor",
         "description": "",
         "parameters": [
           {
@@ -633,6 +725,10 @@
     },
     "/professores/{id}": {
       "get": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Listar professore por ID",
         "description": "",
         "parameters": [
           {
@@ -655,6 +751,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Deletar professor",
         "description": "",
         "parameters": [
           {
@@ -679,6 +779,10 @@
     },
     "/professores/{id}/status": {
       "put": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Editar professor",
         "description": "",
         "parameters": [
           {
@@ -718,6 +822,10 @@
     },
     "/notas/": {
       "get": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Listar todos os Notas",
         "description": "",
         "responses": {
           "200": {
@@ -729,6 +837,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Salvar Notas",
         "description": "",
         "parameters": [
           {
@@ -771,6 +883,10 @@
     },
     "/notas/{id}": {
       "get": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Listar Notas po ID",
         "description": "",
         "parameters": [
           {
@@ -793,6 +909,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Listar todos os professores",
         "description": "",
         "parameters": [
           {
@@ -817,6 +937,10 @@
     },
     "/notas/{id}/status": {
       "put": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Editar Notas",
         "description": "",
         "parameters": [
           {
@@ -857,8 +981,9 @@
     "/turma/": {
       "get": {
         "tags": [
-          "Turmas"
+          "Turma"
         ],
+        "summary": "Listar todas as Turmas",
         "description": "",
         "responses": {
           "200": {
@@ -871,8 +996,9 @@
       },
       "post": {
         "tags": [
-          "Turmas"
+          "Turma"
         ],
+        "summary": "Salvar Turma",
         "description": "",
         "parameters": [
           {
@@ -913,8 +1039,9 @@
     "/turma/{id}": {
       "get": {
         "tags": [
-          "Turmas"
+          "Turma"
         ],
+        "summary": "Listar Turma por ID",
         "description": "",
         "parameters": [
           {
@@ -938,8 +1065,9 @@
       },
       "put": {
         "tags": [
-          "Turmas"
+          "Turma"
         ],
+        "summary": "Editar Turmas",
         "description": "",
         "parameters": [
           {
@@ -987,8 +1115,9 @@
       },
       "delete": {
         "tags": [
-          "Turmas"
+          "Turma"
         ],
+        "summary": "Deletar Turma",
         "description": "",
         "parameters": [
           {
@@ -1014,8 +1143,9 @@
     "/frequencia/": {
       "get": {
         "tags": [
-          "Frequência"
+          "Frequencia"
         ],
+        "summary": "Listar todos os Frequencias",
         "description": "",
         "responses": {
           "200": {
@@ -1028,8 +1158,9 @@
       },
       "post": {
         "tags": [
-          "Frequência"
+          "Frequencia"
         ],
+        "summary": "Listar todos os Frequencias",
         "description": "",
         "parameters": [
           {
@@ -1070,8 +1201,9 @@
     "/frequencia/matricula/{matricula_id}": {
       "get": {
         "tags": [
-          "Frequência"
+          "Frequencia"
         ],
+        "summary": "Listar Frequencias ID",
         "description": "",
         "parameters": [
           {
@@ -1094,8 +1226,9 @@
     "/frequencia/{id}": {
       "put": {
         "tags": [
-          "Frequência"
+          "Frequencia"
         ],
+        "summary": "Editar Frequencia",
         "description": "",
         "parameters": [
           {
@@ -1140,8 +1273,168 @@
       },
       "delete": {
         "tags": [
-          "Frequência"
+          "Frequencia"
         ],
+        "summary": "Editar Frequencia",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ocorrencias/": {
+      "get": {
+        "tags": [
+          "Ocorrencias"
+        ],
+        "summary": "Listar todas as ocorrencias",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Ocorrencias"
+        ],
+        "summary": "Salvar Ocorrencias",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nome": {
+                  "example": "any"
+                },
+                "codigo": {
+                  "example": "any"
+                },
+                "cargaHoraria": {
+                  "example": "any"
+                },
+                "curso_id": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ocorrencias/{id}": {
+      "get": {
+        "tags": [
+          "Ocorrencias"
+        ],
+        "summary": "Listar curso por ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Ocorrencias"
+        ],
+        "summary": "Editar ocorrencias",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nome": {
+                  "example": "any"
+                },
+                "codigo": {
+                  "example": "any"
+                },
+                "cargaHoraria": {
+                  "example": "any"
+                },
+                "curso_id": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Ocorrencias"
+        ],
+        "summary": "Deletar ocorrencias",
         "description": "",
         "parameters": [
           {

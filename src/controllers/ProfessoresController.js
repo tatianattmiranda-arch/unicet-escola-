@@ -2,10 +2,11 @@
 const db = require('../database/db');
 
 class ProfessoresController {
-  // GET /matriculas - Listar todas com os nomes do Estudante e Curso (JOIN)
+ 
+  static listarTodos(req, res) {
+     // GET /matriculas - Listar todas com os nomes do Estudante e Curso (JOIN)
       // #swagger.tags = ['Professores']
   // #swagger.summary = 'Listar todos os professores'
-  static listarTodos(req, res) {
     const sql = `
       SELECT 
         professores.id,
@@ -24,10 +25,11 @@ class ProfessoresController {
     });
   }
 
-  // GET /matriculas/:id - Buscar matrícula por ID
+ 
+  static listarPorId(req, res) {
+     // GET /matriculas/:id - Buscar matrícula por ID
    // #swagger.tags = ['Professores']
   // #swagger.summary = 'Listar professore por ID'
-  static listarPorId(req, res) {
     const { id } = req.params;
     const sql = `
       SELECT 
@@ -51,10 +53,11 @@ class ProfessoresController {
     });
   }
 
-  // POST /matriculas - Cadastrar matrícula
+ 
+  static salvar(req, res) {
+     // POST /matriculas - Cadastrar matrícula
    // #swagger.tags = ['Professores']
   // #swagger.summary = 'Salvar professor'
-  static salvar(req, res) {
     const { estudante_id, curso_id, numeroMatricula, dataMatricula, status } = req.body;
 
     if (!estudante_id || !curso_id || !numeroMatricula || !dataMatricula) {
@@ -80,10 +83,11 @@ class ProfessoresController {
     });
   }
 
-  // PUT /matriculas/:id/status - Alterar somente o status da matrícula
+ 
+  static editarStatus(req, res) {
+     // PUT /matriculas/:id/status - Alterar somente o status da matrícula
    // #swagger.tags = ['Professores']
   // #swagger.summary = 'Editar professor'
-  static editarStatus(req, res) {
     const { id } = req.params;
     const { status } = req.body;
 
@@ -100,10 +104,11 @@ class ProfessoresController {
     });
   }
 
-  //  Deletar Professor
+ 
+  static deletar(req, res) {
+     //  Deletar Professor
    // #swagger.tags = ['Professores']
   // #swagger.summary = 'Deletar professor'
-  static deletar(req, res) {
     const { id } = req.params;
     const sql = `DELETE FROM matriculas WHERE id = ?`;
     db.run(sql, [id], function(err) {

@@ -2,9 +2,10 @@ const db = require('../database/db');
 
 class CursoController {
 
-  // #swagger.tags = ['Curso']
-  // #swagger.summary = 'Lista todos os cursos cadastrados'
+  
   static listarTodos(req, res) {
+    // #swagger.tags = ['Curso']
+  // #swagger.summary = 'Lista todos os cursos cadastrados'
   
     db.all("SELECT * FROM cursos", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
@@ -12,10 +13,11 @@ class CursoController {
     });
   }
 
-  // Listar por ID
+ 
+  static listarPorId(req, res) {
+     // Listar por ID
   // #swagger.tags = ['Curso']
   // #swagger.summary = 'Lista todos os cursos por id'
-  static listarPorId(req, res) {
 
     const { id } = req.params;
     db.get("SELECT * FROM cursos WHERE id = ?", [id], (err, row) => {
@@ -25,10 +27,11 @@ class CursoController {
     });
   }
 
-  // Salvar Curso
+ 
+  static salvar(req, res) {
+     // Salvar Curso
   // #swagger.tags = ['Curso']
   // #swagger.summary = 'Salvar todos os cursos'
-  static salvar(req, res) {
   
     const { nome, cargaHoraria, turno } = req.body;
     if (!nome || !cargaHoraria || !turno) {
@@ -49,11 +52,11 @@ class CursoController {
     });
   }
 
-  // Editar Cursos
+ 
+  static editar(req, res) {
+   // Editar Cursos
   // #swagger.tags = ['Curso']
   // #swagger.summary = 'Editar todos os cursos'
-  static editar(req, res) {
-  
     const { id } = req.params;
     const { nome, cargaHoraria, turno } = req.body;
 
@@ -65,10 +68,11 @@ class CursoController {
     });
   }
 
-  // Deletar Curso
+ 
+  static deletar(req, res) {
+     // Deletar Curso
   // #swagger.tags = ['Curso']
   // #swagger.summary = 'Deletar todos os cursos'
-  static deletar(req, res) {
   
     const { id } = req.params;
     db.run("DELETE FROM cursos WHERE id = ?", [id], function(err) {

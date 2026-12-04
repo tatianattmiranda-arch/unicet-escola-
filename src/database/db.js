@@ -109,6 +109,16 @@ CREATE TABLE IF NOT EXISTS matriculas (
       FOREIGN KEY (turma_id) REFERENCES turmas(id)
     )
   `);
+  db.run(`
+  CREATE TABLE IF NOT EXISTS ocorrencias (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT NOT NULL,
+    codigo TEXT NOT NULL,
+    cargaHoraria INTEGER NOT NULL,
+    curso_id INTEGER NOT NULL,
+    FOREIGN KEY (curso_id) REFERENCES cursos(id)
+  )
+`);
 
 });
 module.exports = db;

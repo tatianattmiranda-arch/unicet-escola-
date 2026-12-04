@@ -1,21 +1,22 @@
 const db = require('../database/db');
 
 class NotasController {
-  // GET /matriculas - Listar todas com os nomes do Estudante e Curso (JOIN)
-    // #swagger.tags = ['Notas']
-  // #swagger.summary = 'Listar todos os Notas'
+
+ 
  static listarTodos(req, res) {
-  
+     // #swagger.tags = ['Notas']
+  // #swagger.summary = 'Listar todos os Notas'
     db.all("SELECT * FROM Notas", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
     });
   }
 
-  // GET /matriculas/:id - Buscar matrícula por ID
+ 
+  static listarPorId(req, res) {
+     // GET /matriculas/:id - Buscar matrícula por ID
    // #swagger.tags = ['Notas']
   // #swagger.summary = 'Listar Notas po ID'
-  static listarPorId(req, res) {
     const { id } = req.params;
     const sql = `
       SELECT 
@@ -39,10 +40,12 @@ class NotasController {
     });
   }
 
-  // POST /matriculas - Cadastrar matrícula
-   // #swagger.tags = ['Notas']
-  // #swagger.summary = 'Salvar Notas'
+ 
+  
   static salvar(req, res) {
+     // POST /matriculas - Cadastrar matrícula
+     // #swagger.tags = ['Notas']
+  // #swagger.summary = 'Salvar Notas'
     const { matricula_id, disciplina_id, valor, tipoAvaliacao, dataLancamento} = req.body;
 
     if (!estudante_id || !curso_id || !numeroMatricula || !dataMatricula) {
@@ -68,10 +71,11 @@ class NotasController {
     });
   }
 
-  // PUT /matriculas/:id/status - Alterar somente o status da matrícula
+  
+  static editarStatus(req, res) {
+    // PUT /matriculas/:id/status - Alterar somente o status da matrícula
    // #swagger.tags = ['Notas']
   // #swagger.summary = 'Editar Notas'
-  static editarStatus(req, res) {
     const { id } = req.params;
     const { status } = req.body;
 
@@ -88,10 +92,11 @@ class NotasController {
     });
   }
 
-  // DELETE /matriculas/:id - Deletar matrícula
+ 
+  static deletar(req, res) {
+     // DELETE /matriculas/:id - Deletar matrícula
    // #swagger.tags = ['Professores']
   // #swagger.summary = 'Listar todos os professores'
-  static deletar(req, res) {
     const { id } = req.params;
     const sql = `DELETE FROM matriculas WHERE id = ?`;
     db.run(sql, [id], function(err) {

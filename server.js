@@ -9,6 +9,7 @@ const notasRoutes = require('./src/routes/NotasRoutes');
 const professoresRoutes = require('./src/routes/ProfessoresRoutes');
 const turmaRoutes = require('./src/routes/TurmaRoutes');
 const frequenciaRoutes = require('./src/routes/FrequenciaRoutes');
+const ocorrenciasRoutes = require('./src/routes/OcorrenciasRoutes');
 
 
 
@@ -25,6 +26,7 @@ app.use('/professores', professoresRoutes);
 app.use('/notas', notasRoutes);
 app.use('/turma', turmaRoutes);
 app.use('/frequencia', frequenciaRoutes);
+app.use('/ocorrencias', ocorrenciasRoutes);
 
 
 
