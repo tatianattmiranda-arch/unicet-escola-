@@ -3,6 +3,8 @@ const db = require('../database/db');
 
 class DisciplinaController {
   // GET /disciplinas - Lista todas (com nome do curso via JOIN simples)
+  // #swagger.tags = ['Disciplina']
+  // #swagger.summary = 'Listar todas as disciplinas'
   static listarTodos(req, res) {
     const sql = `
       SELECT disciplinas.*, cursos.nome AS nomeCurso 
@@ -16,6 +18,8 @@ class DisciplinaController {
   }
 
   // GET /disciplinas/:id - Buscar por ID
+   // #swagger.tags = ['Disciplina']
+  // #swagger.summary = 'Listar disciplina por ID'
   static listarPorId(req, res) {
     const { id } = req.params;
     const sql = `
@@ -32,6 +36,8 @@ class DisciplinaController {
   }
 
   // GET /disciplinas/curso/:curso_id - Filtrar disciplinas de um curso específico
+  // #swagger.tags = ['Disciplina']
+  // #swagger.summary = 'Listar curso por ID'
   static listarPorCurso(req, res) {
     const { curso_id } = req.params;
     const sql = `SELECT * FROM disciplinas WHERE curso_id = ?`;
@@ -42,6 +48,8 @@ class DisciplinaController {
   }
 
   // POST /disciplinas - Salvar disciplina
+    // #swagger.tags = ['Disciplina']
+  // #swagger.summary = 'Salvar Disciplina'
   static salvar(req, res) {
     const { nome, codigo, cargaHoraria, curso_id } = req.body;
 
@@ -63,6 +71,8 @@ class DisciplinaController {
   }
 
   // PUT /disciplinas/:id - Editar disciplina
+    // #swagger.tags = ['Disciplina']
+  // #swagger.summary = 'Editar disciplina'
   static editar(req, res) {
     const { id } = req.params;
     const { nome, codigo, cargaHoraria, curso_id } = req.body;
@@ -84,6 +94,8 @@ class DisciplinaController {
   }
 
   // DELETE /disciplinas/:id - Deletar disciplina
+    // #swagger.tags = ['Disciplina']
+  // #swagger.summary = 'Deletar disciplina'
   static deletar(req, res) {
     const { id } = req.params;
     const sql = `DELETE FROM disciplinas WHERE id = ?`;

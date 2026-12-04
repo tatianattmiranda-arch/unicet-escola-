@@ -4,9 +4,6 @@ class Professores{
         this.nome = nome;
         this.cargaHoraria = cargaHoraria;
         this.turno = turno;
-
-
     }
-
 }
 module.exports = Professores;

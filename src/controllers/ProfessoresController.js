@@ -3,6 +3,8 @@ const db = require('../database/db');
 
 class ProfessoresController {
   // GET /matriculas - Listar todas com os nomes do Estudante e Curso (JOIN)
+      // #swagger.tags = ['Professores']
+  // #swagger.summary = 'Listar todos os professores'
   static listarTodos(req, res) {
     const sql = `
       SELECT 
@@ -23,6 +25,8 @@ class ProfessoresController {
   }
 
   // GET /matriculas/:id - Buscar matrícula por ID
+   // #swagger.tags = ['Professores']
+  // #swagger.summary = 'Listar professore por ID'
   static listarPorId(req, res) {
     const { id } = req.params;
     const sql = `
@@ -48,6 +52,8 @@ class ProfessoresController {
   }
 
   // POST /matriculas - Cadastrar matrícula
+   // #swagger.tags = ['Professores']
+  // #swagger.summary = 'Salvar professor'
   static salvar(req, res) {
     const { estudante_id, curso_id, numeroMatricula, dataMatricula, status } = req.body;
 
@@ -75,6 +81,8 @@ class ProfessoresController {
   }
 
   // PUT /matriculas/:id/status - Alterar somente o status da matrícula
+   // #swagger.tags = ['Professores']
+  // #swagger.summary = 'Editar professor'
   static editarStatus(req, res) {
     const { id } = req.params;
     const { status } = req.body;
@@ -92,7 +100,9 @@ class ProfessoresController {
     });
   }
 
-  // DELETE /matriculas/:id - Deletar matrícula
+  //  Deletar Professor
+   // #swagger.tags = ['Professores']
+  // #swagger.summary = 'Deletar professor'
   static deletar(req, res) {
     const { id } = req.params;
     const sql = `DELETE FROM matriculas WHERE id = ?`;

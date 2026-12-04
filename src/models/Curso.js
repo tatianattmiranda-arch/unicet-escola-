@@ -4,10 +4,7 @@ class Curso {
         this.nome = nome;
         this.cargaHoraria = cargaHoraria;
         this.turno = turno;
-
-
     }
-
 }
 module.exports = Curso;
 

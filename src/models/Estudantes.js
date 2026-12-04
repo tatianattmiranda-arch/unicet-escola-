@@ -4,10 +4,7 @@ class Estudantes {
         this.nome = nome;
         this.dataNascimento = dataNascimento;
         this.telefone = telefone;
-
-
     }
-
 }
 module.exports = Estudantes;
 

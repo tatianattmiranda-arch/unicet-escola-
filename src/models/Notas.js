@@ -1,14 +1,11 @@
 class Notas { 
-    constructor(id, nome, dataNascimento, telefone){
-        this.id = id; 
-        this.nome = nome;
-        this.dataNascimento = dataNascimento;
-        this.telefone = telefone;
-
-
+    constructor(matricula_id, disciplina_id, valor, tipoAvaliacao, dataLancamento){
+        this.matricula_id= matricula_id; 
+        this.disciplina_id = disciplina_id;
+        this.valor = valor;
+        this.tipoAvaliacao = tipoAvaliacao;
+        this.dataLancamento = dataLancamento;
     }
-
 }
 module.exports = Notas;
-
 

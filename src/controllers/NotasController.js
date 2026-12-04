@@ -2,26 +2,19 @@ const db = require('../database/db');
 
 class NotasController {
   // GET /matriculas - Listar todas com os nomes do Estudante e Curso (JOIN)
-  static listarTodos(req, res) {
-    const sql = `
-      SELECT 
-        notas.id,
-        notas.numeroMatricula,
-        notas.dataMatricula,
-        notas.status,
-        estudantes.nome AS nomeEstudante,
-        cursos.nome AS nomeCurso
-      FROM notas
-      INNER JOIN estudantes ON notas.estudante_id = estudantes.id
-      INNER JOIN cursos ON notas.curso_id = cursos.id
-    `;
-    db.all(sql, [], (err, rows) => {
+    // #swagger.tags = ['Notas']
+  // #swagger.summary = 'Listar todos os Notas'
+ static listarTodos(req, res) {
+  
+    db.all("SELECT * FROM Notas", [], (err, rows) => {
       if (err) return res.status(500).json({ erro: err.message });
       return res.status(200).json(rows);
     });
   }
 
   // GET /matriculas/:id - Buscar matrícula por ID
+   // #swagger.tags = ['Notas']
+  // #swagger.summary = 'Listar Notas po ID'
   static listarPorId(req, res) {
     const { id } = req.params;
     const sql = `
@@ -47,16 +40,18 @@ class NotasController {
   }
 
   // POST /matriculas - Cadastrar matrícula
+   // #swagger.tags = ['Notas']
+  // #swagger.summary = 'Salvar Notas'
   static salvar(req, res) {
-    const { estudante_id, curso_id, numeroMatricula, dataMatricula, status } = req.body;
+    const { matricula_id, disciplina_id, valor, tipoAvaliacao, dataLancamento} = req.body;
 
     if (!estudante_id || !curso_id || !numeroMatricula || !dataMatricula) {
-      return res.status(400).json({ erro: "Campos obrigatórios: estudante_id, curso_id, numeroMatricula e dataMatricula." });
+      return res.status(400).json({ erro: "Campos obrigatórios: matricula_id, disciplina_id" });
     }
 
     const statusFinal = status || 'ATIVA';
     const sql = `
-      INSERT INTO matriculas (estudante_id, curso_id, numeroMatricula, dataMatricula, status) 
+      INSERT INTO matriculas (matricula_id, disciplina_id, valor, tipoAvaliacao, dataLancamento) 
       VALUES (?, ?, ?, ?, ?)
     `;
 
@@ -74,6 +69,8 @@ class NotasController {
   }
 
   // PUT /matriculas/:id/status - Alterar somente o status da matrícula
+   // #swagger.tags = ['Notas']
+  // #swagger.summary = 'Editar Notas'
   static editarStatus(req, res) {
     const { id } = req.params;
     const { status } = req.body;
@@ -92,6 +89,8 @@ class NotasController {
   }
 
   // DELETE /matriculas/:id - Deletar matrícula
+   // #swagger.tags = ['Professores']
+  // #swagger.summary = 'Listar todos os professores'
   static deletar(req, res) {
     const { id } = req.params;
     const sql = `DELETE FROM matriculas WHERE id = ?`;
